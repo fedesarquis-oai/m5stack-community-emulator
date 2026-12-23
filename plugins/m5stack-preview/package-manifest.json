@@ -112,7 +112,7 @@
     "licenses/bundled-dependencies.json": {
       "bytes": 86120,
       "mode": 420,
-      "sha256": "7b69cae974aa77201e668aa94c1f7e22e57dedf64533abf14f8919d4e4a6108d"
+      "sha256": "360e67c524c7c791ff4f69fce9a5589574bc232eaa9aa5865bc2f4b71db5800a"
     },
     "licenses/npm/@cfworker/json-schema/LICENSE.md": {
       "bytes": 1070,
@@ -607,7 +607,7 @@
     "server/dist/build-inputs.json": {
       "bytes": 113286,
       "mode": 420,
-      "sha256": "2abf79830da34e6695a6a4b6830f88d6bce1379751b3bbec41eb3484b2b39469"
+      "sha256": "6aab0fe710a1c4e84f7a758686ef15b579591a94c886e8696296413594728781"
     },
     "server/dist/index.js": {
       "bytes": 1398784,
@@ -830,9 +830,9 @@
       "sha256": "30aaa1263b7d6c001e0e3977ebf39c335b281fb6827bd3926475ab736e304101"
     },
     "ui/dist/workbench.html": {
-      "bytes": 902680,
+      "bytes": 902749,
       "mode": 420,
-      "sha256": "1e28bf762094512c61f9b0b8a0c0113d8410619356484bd1813f05f493690374"
+      "sha256": "c2ac213ff35079d832ff0e2bdb3b9bfc06b5d168ee9d88a108891227bf8eb309"
     },
     "ui/host-media-support.mjs": {
       "bytes": 1448,
@@ -860,9 +860,9 @@
       "sha256": "d3678342eda9998b67a22049b227ca0ba6a51bf35b10102e8debc439742ca222"
     },
     "ui/main.mjs": {
-      "bytes": 35504,
+      "bytes": 35663,
       "mode": 420,
-      "sha256": "bd16a5bc9997affcf90f82fd169fbef5df1bd6921e97a1e591f4f203e54de19e"
+      "sha256": "9de875ba759a59d73be48f740d32d0362a846c5f717b0e0c0746ffa33e7fa036"
     },
     "ui/preview-connection.mjs": {
       "bytes": 2768,
@@ -925,9 +925,9 @@
       "sha256": "ff66ad5bff42fd23277fa9f782a663c6d9fbddf900adc022409ff090a9a2b64a"
     },
     "ui/tests/main-dom.test.mjs": {
-      "bytes": 69415,
+      "bytes": 70021,
       "mode": 420,
-      "sha256": "848290d7d6c3bdf1ff7f98c251ea0919d0292d77ae4313fce0166e99d83f6489"
+      "sha256": "8c3ab9004893c11cb3c62d31cae1578b0e60d154787c69a484252a9380bb6695"
     },
     "ui/tests/preview-connection.test.mjs": {
       "bytes": 3709,
