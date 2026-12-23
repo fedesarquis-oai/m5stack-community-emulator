@@ -37,12 +37,14 @@ const html=template.replace('</head>',()=>'<style>'+css.replaceAll('</style','<\
   .replace(entryScript,()=>'<script type="module">'+javascript.replaceAll('</script','<\\/script')+'</script>');
 await fs.writeFile(path.join(root,'ui/dist/workbench.html'),html);
 for(const output of ui.outputFiles.filter(file=>file.path.endsWith('.LEGAL.txt')))await fs.writeFile(output.path,output.contents);
+// Build metadata uses slash-separated paths for the notice collector on every host.
+const relativePath=(from,to)=>path.relative(from,to).split(path.sep).join('/');
 function normalizedInputs(inputs,outputs){return Object.fromEntries(Object.entries(inputs).map(([name,value])=>{
   const absolute=path.resolve(root,name);
-  const normalized=modules && absolute.startsWith(modules+path.sep)?'node_modules/'+path.relative(modules,absolute):path.relative(root,absolute);
+  const normalized=modules && absolute.startsWith(modules+path.sep)?'node_modules/'+relativePath(modules,absolute):relativePath(root,absolute);
   const bytesInOutput=Object.values(outputs).reduce((total,output)=>total+(output.inputs?.[name]?.bytesInOutput??0),0);
   return [normalized,{bytes:value.bytes,format:value.format,bytesInOutput}];
 }));}
-function outputSummary(outputs){return Object.fromEntries(Object.entries(outputs).map(([name,value])=>[path.relative(root,path.resolve(root,name)),{bytes:value.bytes,imports:value.imports}]));}
+function outputSummary(outputs){return Object.fromEntries(Object.entries(outputs).map(([name,value])=>[relativePath(root,path.resolve(root,name)),{bytes:value.bytes,imports:value.imports}]));}
 await fs.writeFile(path.join(root,'server/dist/build-inputs.json'),JSON.stringify({server:normalizedInputs(server.metafile.inputs,server.metafile.outputs),ui:normalizedInputs(ui.metafile.inputs,ui.metafile.outputs),browserHost:normalizedInputs(browserHost.metafile.inputs,browserHost.metafile.outputs),outputs:{server:outputSummary(server.metafile.outputs),ui:outputSummary(ui.metafile.outputs),browserHost:outputSummary(browserHost.metafile.outputs)}},null,2)+'\n');
 console.log('Built local MCP server and self-contained App HTML. Host rendering still needs installed-opener validation.');
