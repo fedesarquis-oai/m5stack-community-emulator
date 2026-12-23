@@ -22493,7 +22493,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (!["a", " ", "enter"].includes(key) || key === "enter" && !target) return;
-  const control = target || primaryControl();
+  const control = key === "a" && target === $("device-secondary") ? primaryControl() : target || primaryControl();
   event.preventDefault();
   begin(control, "key", key, keyboardPoint(control));
 });

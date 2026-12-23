@@ -80,6 +80,7 @@ async function fixture(options={}){
     if(empty)return {structuredContent:{status:'welcome',mode:'input-preview',sessionId:null,profile:state.profile,app:state.app,catalog}};
     const profile=profiles.find(p=>p.id===state.profile);Object.assign(state,{width:profile.width,height:profile.height,capabilities:{primaryInput:profile.primaryInput,powerButton:Boolean(options.powerAdapter&&profile.powerButton&&['counter','custom'].includes(state.app)),motion:profile.motion,microphone:options.mediaAdapter?profile.microphone:false,audioOutput:options.mediaAdapter?profile.audioOutput:'none',appAdapter:options.appAdapter?1:0,recordingInput:Boolean(options.appAdapter&&profile.microphone),imageInput:Boolean(options.appAdapter),spatialTouch:Boolean(options.appAdapter&&profile.primaryInput==='touch'),captureAdapter:options.captureHandshake?1:0,captureHandshake:Boolean(options.captureHandshake)}});
     Object.assign(state.capabilities,{audioInputAdapter:options.audioInputAdapter&&profile.microphone?1:0,microphonePcm:Boolean(options.audioInputAdapter&&profile.microphone),touchStrip:Boolean(options.touchStrip&&options.appAdapter&&profile.id==='cores3se')});
+    if(options.secondaryButton)state.capabilities.secondaryButton=true;
     if(options.audioInputAdapter)state.nativeState={audio_input:{requested:profile.microphone},...state.nativeState};
     const bytes=Buffer.from(JSON.stringify({width:profile.width,height:profile.height}));
     return {structuredContent:structuredClone(state),...(state.status==='running'?{_meta:{frame:{mimeType:'image/png',data:bytes.toString('base64'),sha256:options.badHash?'0'.repeat(64):createHash('sha256').update(bytes).digest('hex'),width:profile.width,height:profile.height}}}:{})};
@@ -289,6 +290,14 @@ test('measured pointer hold survives polling suspension and produces one primary
 test('keyboard hold ignores repeats, prevents default repeated Space, and has one release',async()=>{
   const f=await fixture();f.keyDown(' ');const repeated=f.keyDown(' ',{repeat:true});assert.equal(repeated.defaultPrevented,true);f.advance(1000);await f.keyUp(' ');
   await f.click('primary');assert.equal(f.calls.length,1);assert.equal(f.calls[0].arguments.event.durationMs,1000);
+});
+for(const profile of ['sticks3','stickcplus2'])test(profile+' A and B select their own buttons while Space and Enter follow focus',async()=>{
+  const f=await fixture({profile,secondaryButton:true});
+  const secondary=f.ids.get('device-secondary');
+  for(const [key,target] of [['a',secondary],['b',f.primary()],[' ',secondary],['Enter',secondary]]){
+    f.keyDown(key,{target});f.advance(50);await f.keyUp(key);
+  }
+  assert.deepEqual(f.calls.map(call=>call.arguments.event.type),['primary','secondary','secondary','secondary']);
 });
 test('cancelled pointer and lost focus produce no delayed action',async()=>{
   const f=await fixture();f.down();f.primary().dispatch('pointercancel');f.advance(80);await f.up();assert.equal(f.calls.length,0);

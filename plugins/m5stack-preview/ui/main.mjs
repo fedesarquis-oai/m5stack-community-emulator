@@ -459,7 +459,8 @@ document.addEventListener('keydown',event=>{
   if(event.target instanceof Element && event.target.closest('button,a,summary') && !isPrimaryTarget)return;
   if(key==='b' && usable($('device-secondary'))){event.preventDefault();begin($('device-secondary'),'key',key,null);return;}
   if(!['a',' ','enter'].includes(key) || (key==='enter' && !target))return;
-  const control=target || primaryControl();
+  // A and B address the two Stick buttons directly. Space and Enter activate the focused button.
+  const control=key==='a' && target===$('device-secondary')?primaryControl():target || primaryControl();
   event.preventDefault();begin(control,'key',key,keyboardPoint(control));
 });
 document.addEventListener('keyup',event=>{

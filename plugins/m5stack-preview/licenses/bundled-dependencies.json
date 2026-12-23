@@ -19,8 +19,8 @@
     },
     {
       "path": "ui/dist/workbench.html",
-      "bytes": 902680,
-      "sha256": "1e28bf762094512c61f9b0b8a0c0113d8410619356484bd1813f05f493690374"
+      "bytes": 902749,
+      "sha256": "c2ac213ff35079d832ff0e2bdb3b9bfc06b5d168ee9d88a108891227bf8eb309"
     },
     {
       "path": "ui/dist/browser-host.js",

@@ -2160,9 +2160,9 @@
       "bytesInOutput": 17832
     },
     "ui/main.mjs": {
-      "bytes": 35504,
+      "bytes": 35663,
       "format": "esm",
-      "bytesInOutput": 36330
+      "bytesInOutput": 36399
     }
   },
   "browserHost": {
@@ -3402,7 +3402,7 @@
     },
     "ui": {
       "ui/dist/workbench.js": {
-        "bytes": 876173,
+        "bytes": 876242,
         "imports": []
       },
       "ui/dist/workbench.css": {
