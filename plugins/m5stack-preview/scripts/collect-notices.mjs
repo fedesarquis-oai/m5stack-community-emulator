@@ -16,6 +16,8 @@ for(const target of ['server','ui','browserHost'])for(const [input,record] of Ob
   const entry=packages.get(key)??{name,directory:key,targets:new Set(),inputs:[]};
   entry.targets.add(target);entry.inputs.push({target,path:input,bytesInOutput:record.bytesInOutput});packages.set(key,entry);
 }
+if(!packages.size)throw Error('No retained dependencies found. Rebuild server/dist/build-inputs.json before collecting notices.');
+const noticePath=file=>path.relative(root,file).split(path.sep).join('/');
 const records=[];
 for(const item of [...packages.values()].sort((a,b)=>a.name.localeCompare(b.name))){
   const info=JSON.parse(await fs.readFile(path.join(item.directory,'package.json'),'utf8'));
@@ -25,12 +27,12 @@ for(const item of [...packages.values()].sort((a,b)=>a.name.localeCompare(b.name
   for(const name of names){
     const source=path.join(item.directory,name);if(!(await fs.stat(source)).isFile())continue;
     const bytes=await fs.readFile(source);await fs.writeFile(path.join(destination,name),bytes);
-    notices.push({path:path.relative(root,path.join(destination,name)),source:'locked package distribution',sha256:hash(bytes),bytes:bytes.length});
+    notices.push({path:noticePath(path.join(destination,name)),source:'locked package distribution',sha256:hash(bytes),bytes:bytes.length});
   }
   if(!notices.length&&item.name==='@cfworker/json-schema'&&info.version==='4.1.1'){
     const file=path.join(destination,'LICENSE.md'),bytes=await fs.readFile(file);
     if(hash(bytes)!=='376944252ab78ca6b41aee44ddea8894927ee67891e77e61eb9d59af63e35094')throw Error('Pinned cfworker license mismatch');
-    notices.push({path:path.relative(root,file),source:'https://raw.githubusercontent.com/cfworker/cfworker/5409fdc2bd144f68e8b28c61c71fcb16600000a6/LICENSE.md',sha256:hash(bytes),bytes:bytes.length});
+    notices.push({path:noticePath(file),source:'https://raw.githubusercontent.com/cfworker/cfworker/5409fdc2bd144f68e8b28c61c71fcb16600000a6/LICENSE.md',sha256:hash(bytes),bytes:bytes.length});
   }
   if(!notices.length)throw Error('Missing license: '+item.name);
   records.push({name:item.name,version:info.version,license:info.license,targets:[...item.targets].sort(),notices,inputs:item.inputs});

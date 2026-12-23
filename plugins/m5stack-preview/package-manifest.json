@@ -550,14 +550,14 @@
       "sha256": "1d02faa235ed043e8148457907ad080ebc0dbd4f392460df24211a28ea0af6b1"
     },
     "scripts/build.mjs": {
-      "bytes": 4737,
+      "bytes": 4899,
       "mode": 420,
-      "sha256": "7f318a6a6f71599b20b72bd8f7f65f6c93cd731ee3f55f90186ac6023d22c62f"
+      "sha256": "2803f62e16f596381d9c53f707b2e04a7a2d4cd6d8a65739535fe640b0e91e03"
     },
     "scripts/collect-notices.mjs": {
-      "bytes": 4338,
+      "bytes": 4528,
       "mode": 420,
-      "sha256": "1b5036d8b1eaf2b0cde65f04bfc030867ae936b22f630931d6aae7d99afc285c"
+      "sha256": "36c5d2caa51bfcde6eac403e25d7e44b4bad1652ab29cb0719bf9854d72def24"
     },
     "scripts/create_workspace.py": {
       "bytes": 4048,
